@@ -37,6 +37,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   // Pin the workspace root to this project so stray lockfiles in parent
   // folders (e.g. C:\Users\<user>\pnpm-lock.yaml) aren't picked up.
   turbopack: {

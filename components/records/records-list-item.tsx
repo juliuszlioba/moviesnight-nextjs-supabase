@@ -43,16 +43,17 @@ export default function RecordListItem({
             <div className="relative flex shrink-0 flex-col">
               {record.poster ? (
                 <Image
-                  src={`https://image.tmdb.org/t/p/w200${record.poster}`}
+                  src={`https://image.tmdb.org/t/p/w185${record.poster}`}
                   alt={record.title || "poster"}
-                  width={200}
-                  height={300}
-                  className="h-52 w-36 shrink-0 overflow-hidden rounded-lg bg-muted"
+                  width={185}
+                  height={278}
+                  className="aspect-2/3 w-36 shrink-0 overflow-hidden rounded-lg bg-muted object-cover"
                   unoptimized={true}
                   preload={preload}
+                  fetchPriority={preload ? "high" : undefined}
                 />
               ) : (
-                <div className="h-52 w-36 shrink-0 rounded-lg bg-muted" />
+                <div className="aspect-2/3 w-36 shrink-0 rounded-lg bg-muted" />
               )}
               <TierBadge tier={record.tier} />
 

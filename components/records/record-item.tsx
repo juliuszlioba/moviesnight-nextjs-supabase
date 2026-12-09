@@ -84,9 +84,10 @@ export default async function RecordItem({
               alt={record?.title || "poster"}
               width={200}
               height={300}
-              className="h-75 w-50 shrink-0 overflow-hidden rounded-md border-2 border-gray-900 bg-gray-800"
+              className="aspect-2/3 w-50 shrink-0 overflow-hidden rounded-md border-2 border-gray-900 bg-gray-800 object-cover"
               unoptimized={true}
               preload
+              fetchPriority="high"
             />
           )}
           <TierBadge tier={record.tier} />

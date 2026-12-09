@@ -23,7 +23,7 @@ export function RecordsListSkeleton({ count = 5 }: { count?: number }) {
         <div key={i} aria-hidden="true" className="py-4 first:pt-0">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <div className="flex gap-4">
-              <Skeleton className="h-52 w-36 shrink-0 rounded-lg" />
+              <Skeleton className="aspect-2/3 w-36 shrink-0 rounded-lg" />
               <div className="flex w-full flex-col">
                 <div className="pt-4">
                   <Skeleton

@@ -45,8 +45,12 @@ export default function RootLayout({
           <Footer />
         </div>
         <Toaster theme="dark" />
-        <Analytics />
-        <SpeedInsights/>
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

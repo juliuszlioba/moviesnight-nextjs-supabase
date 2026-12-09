@@ -13,11 +13,11 @@ export default function TmdbListItem({ record }: { record: TMDBresultsEntity }) 
 					<div className="flex min-w-0 gap-3">
 						{record.poster_path && (
 							<Image
-								src={`https://image.tmdb.org/t/p/w200${record.poster_path}`}
+								src={`https://image.tmdb.org/t/p/w154${record.poster_path}`}
 								alt={`${record.title || record.name}`}
-								width={200}
-								height={300}
-								className="h-36 w-24 shrink-0 overflow-hidden rounded-md border-2 border-muted bg-muted"
+								width={154}
+								height={231}
+								className="aspect-2/3 w-24 shrink-0 overflow-hidden rounded-md border-2 border-muted bg-muted object-cover"
 								unoptimized={true}
 							/>
 						)}

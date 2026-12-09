@@ -33,11 +33,11 @@ export default async function RecordItemShort({
 				<div>
 					{record?.poster && (
 						<Image
-							src={`https://image.tmdb.org/t/p/w200${record.poster}`}
+							src={`https://image.tmdb.org/t/p/w154${record.poster}`}
 							alt={record?.title || 'poster'}
-							width={200}
-							height={300}
-							className="h-18.75 w-12.5 shrink-0 overflow-hidden rounded-md border-2 border-gray-900 bg-gray-800"
+							width={154}
+							height={231}
+							className="aspect-2/3 w-12.5 shrink-0 overflow-hidden rounded-md border-2 border-gray-900 bg-gray-800 object-cover"
 							unoptimized={true}
 						/>
 					)}
