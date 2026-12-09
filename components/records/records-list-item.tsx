@@ -8,8 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { StarRating } from "../StarRating";
 import { TierBadge } from "../TierBadge";
-import { Transition } from "@headlessui/react";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 export default function RecordListItem({
   record,
@@ -22,6 +21,17 @@ export default function RecordListItem({
   preload?: boolean;
 }) {
   const [reviewOpen, setOpenReview] = useState(false);
+  const reviewId = useId();
+  const reviewRef = useRef<HTMLDivElement>(null);
+
+  // Sync React state when browser Find-in-Page reveals a hidden="until-found" review
+  useEffect(() => {
+    const el = reviewRef.current;
+    if (!el) return;
+    const onBeforeMatch = () => setOpenReview(true);
+    el.addEventListener("beforematch", onBeforeMatch);
+    return () => el.removeEventListener("beforematch", onBeforeMatch);
+  }, []);
 
   if (!record) return null;
 
@@ -77,6 +87,7 @@ export default function RecordListItem({
                     <Button
                       onClick={() => setOpenReview(!reviewOpen)}
                       aria-expanded={reviewOpen}
+                      aria-controls={reviewId}
                       variant={"outline"}
                       className="gap-1"
                     >
@@ -103,7 +114,8 @@ export default function RecordListItem({
               {record.review && (
                 <Button
                   onClick={() => setOpenReview(!reviewOpen)}
-                      aria-expanded={reviewOpen}
+                  aria-expanded={reviewOpen}
+                  aria-controls={reviewId}
                   variant={"ghost"}
                 >
                   <MessageCircle strokeWidth={2} className="h-6 w-6" />
@@ -114,19 +126,17 @@ export default function RecordListItem({
           )}
         </div>
         {record.review && (
-          <Transition
-            show={reviewOpen}
-            enter="transition duration-250 origin-top ease-out"
-            enterFrom="transform opacity-0"
-            enterTo="transform opacity-100"
-            leave="transition duration-150 origin-top ease-out"
-            leaveFrom="transform opacity-100"
-            leaveTo="transform opacity-0"
+          <div
+            ref={reviewRef}
+            id={reviewId}
+            {...(!reviewOpen
+              ? ({ hidden: "until-found" } as Record<string, unknown>)
+              : {})}
           >
-            <p className="mt-4 block whitespace-pre-line break-words rounded-md bg-muted px-4 py-3">
+            <p className="review-panel mt-4 block whitespace-pre-line break-words rounded-md bg-muted px-4 py-3">
               {record.review}
             </p>
-          </Transition>
+          </div>
         )}
       </div>
     </>

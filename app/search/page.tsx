@@ -1,7 +1,7 @@
 import Header from "../header";
 import RecordsSearch from "@/components/records/records-list-search";
 import Search from "@/components/Search";
-import { Spinner } from "@/components/ui/spinner";
+import { RecordsListSkeleton } from "@/components/records/records-list-skeleton";
 import { Suspense } from "react";
 import { parsePage } from "@/lib/config";
 
@@ -22,7 +22,10 @@ export default async function SearchPage(props: {
         <h1 className="text-balance">Search</h1>
         <Search placeholder="Search titles…" />
         {searchQuery && (
-          <Suspense key={`${searchQuery}-${currentPage}`} fallback={<Spinner />}>
+          <Suspense
+            key={`${searchQuery}-${currentPage}`}
+            fallback={<RecordsListSkeleton />}
+          >
             <RecordsSearch searchQuery={searchQuery} currentPage={currentPage} />
           </Suspense>
         )}

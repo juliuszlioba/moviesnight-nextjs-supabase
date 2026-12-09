@@ -141,6 +141,23 @@
   @apply text-yellow-400 text-3xl absolute left-0 -top-1
 }
 
+.review-panel {
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+@starting-style {
+  .review-panel {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-panel {
+    transition: none;
+  }
+}
+
 .ringIco {
   --uib-size: 32px;
   --uib-speed: 3s;

@@ -5,7 +5,7 @@ import { parsePage, parseRecordFilter } from "@/lib/config";
 
 import Header from "./header";
 import RecordsListAll from "@/components/records/records-list-all";
-import { Spinner } from "@/components/ui/spinner";
+import { RecordsListSkeleton } from "@/components/records/records-list-skeleton";
 import { Suspense } from "react";
 
 const HEADINGS = {
@@ -37,7 +37,10 @@ export default async function Home({
             <RecordsFilter active={filter} />
           </Suspense>
         </div>
-        <Suspense key={`${filter}-${currentPage}`} fallback={<Spinner />}>
+        <Suspense
+          key={`${filter}-${currentPage}`}
+          fallback={<RecordsListSkeleton />}
+        >
           <RecordsListAll currentPage={currentPage} filter={filter} />
         </Suspense>
       </main>

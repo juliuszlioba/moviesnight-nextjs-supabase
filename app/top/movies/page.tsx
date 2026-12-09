@@ -1,5 +1,5 @@
 import { parsePage } from "@/lib/config";
-import { Spinner } from "@/components/ui/spinner";
+import { RecordsListSkeleton } from "@/components/records/records-list-skeleton";
 import { Suspense } from "react";
 import Header from "../../header";
 import RecordsListTopMovies from "@/components/records/records-list-top-movies";
@@ -19,7 +19,7 @@ export default async function TopMoviesPage({
       <Header />
       <main id="main-content" className="flex flex-col space-y-4 mb-auto">
         <h1 className="text-balance">Highly Recommended Movies</h1>
-        <Suspense key={currentPage} fallback={<Spinner />}>
+        <Suspense key={currentPage} fallback={<RecordsListSkeleton />}>
           <RecordsListTopMovies currentPage={currentPage} />
         </Suspense>
       </main>

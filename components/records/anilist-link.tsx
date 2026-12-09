@@ -130,6 +130,8 @@ export function AnilistLink({
     // Enter would otherwise submit the surrounding edit form
     if (e.key === "Enter") {
       e.preventDefault();
+      // Ignore Enter while confirming an IME composition (keyCode 229 covers Safari)
+      if (e.nativeEvent.isComposing || e.keyCode === 229) return;
       runSearch();
     }
   }

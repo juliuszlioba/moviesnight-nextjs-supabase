@@ -5,7 +5,7 @@ import RecordsListAnime from "@/components/records/records-list-top-anime";
 import { buttonVariants } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { parsePage } from "@/lib/config";
-import { Spinner } from "@/components/ui/spinner";
+import { RecordsListSkeleton } from "@/components/records/records-list-skeleton";
 import { Suspense } from "react";
 
 export default async function AnimePage({
@@ -47,7 +47,7 @@ export default async function AnimePage({
             )}
           </div>
         </div>
-        <Suspense key={currentPage} fallback={<Spinner />}>
+        <Suspense key={currentPage} fallback={<RecordsListSkeleton />}>
           <RecordsListAnime currentPage={currentPage} />
         </Suspense>
       </main>

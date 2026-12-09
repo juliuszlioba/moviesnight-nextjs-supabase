@@ -2,7 +2,7 @@ import { TIERS, TIER_STYLES, isTier, type Tier } from "@/lib/tiers";
 import { fetchAllAnimeTierRecords, type AnimeTierRecord } from "@/lib/records";
 
 import Header from "../../header";
-import { Spinner } from "@/components/ui/spinner";
+import { AnimeTierListSkeleton } from "@/components/records/records-list-skeleton";
 import { Suspense } from "react";
 import { MessageCircle } from "lucide-react";
 import { StarRating } from "@/components/StarRating";
@@ -37,14 +37,7 @@ export default function AnimeTierPage() {
     <div>
       <Header />
       <main id="main-content" className="flex flex-col space-y-4 mb-auto">
-        <Suspense
-          fallback={
-            <>
-              <h1 className="text-balance">Anime Tier List</h1>
-              <Spinner />
-            </>
-          }
-        >
+        <Suspense fallback={<AnimeTierListSkeleton />}>
           <AnimeTierList />
         </Suspense>
       </main>
@@ -63,6 +56,11 @@ async function AnimeTierList() {
     groups.get(isTier(post.tier) ? post.tier : "unranked")!.push(post);
   }
 
+  // First non-empty tier gets LCP poster preloads; lower tiers defer off-screen layout
+  const firstPopulatedKey = ROWS.find(
+    ({ key }) => (groups.get(key)?.length ?? 0) > 0,
+  )?.key;
+
   return (
     <>
       <div className="flex items-baseline justify-between gap-4">
@@ -74,6 +72,7 @@ async function AnimeTierList() {
           {ROWS.map(({ key, label, style }) => {
             const records = groups.get(key)!;
             if (key === "unranked" && records.length === 0) return null;
+            const isFirstPopulated = key === firstPopulatedKey;
 
             return (
               <section
@@ -101,9 +100,19 @@ async function AnimeTierList() {
                   </div>
                 </div>
                 {records.length > 0 ? (
-                  <div className="grid min-w-0 flex-1 grid-cols-2 content-start gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-5">
-                    {records.map((record) => (
-                      <TierCard key={record.id} record={record} />
+                  <div
+                    className={cn(
+                      "grid min-w-0 flex-1 grid-cols-2 content-start gap-x-3 gap-y-5 sm:grid-cols-4 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-5",
+                      !isFirstPopulated &&
+                        "[content-visibility:auto] [contain-intrinsic-size:auto_260px]",
+                    )}
+                  >
+                    {records.map((record, index) => (
+                      <TierCard
+                        key={record.id}
+                        record={record}
+                        preload={isFirstPopulated && index < 5}
+                      />
                     ))}
                   </div>
                 ) : (
@@ -120,7 +129,13 @@ async function AnimeTierList() {
   );
 }
 
-function TierCard({ record }: { record: AnimeTierRecord }) {
+function TierCard({
+  record,
+  preload = false,
+}: {
+  record: AnimeTierRecord;
+  preload?: boolean;
+}) {
   const title = `${record.title}${record.year ? ` (${record.year})` : ""}`;
   const comment = record.recommendation || (record.review ? "Has review" : "");
 
@@ -141,6 +156,7 @@ function TierCard({ record }: { record: AnimeTierRecord }) {
                 height={513}
                 className="aspect-2/3 h-auto w-full object-cover"
                 unoptimized={true}
+                preload={preload}
               />
             ) : (
               <div className="flex aspect-2/3 w-full items-center justify-center p-2 text-center text-sm text-muted-foreground">
@@ -163,8 +179,8 @@ function TierCard({ record }: { record: AnimeTierRecord }) {
         {comment && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span
-                tabIndex={0}
+              <button
+                type="button"
                 aria-label={comment}
                 className="rounded-sm text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
@@ -172,7 +188,7 @@ function TierCard({ record }: { record: AnimeTierRecord }) {
                   strokeWidth={2}
                   className={cn("size-4", record.review && "fill-current")}
                 />
-              </span>
+              </button>
             </TooltipTrigger>
             <TooltipContent className="max-w-64 py-2">
               {record.recommendation ? (
